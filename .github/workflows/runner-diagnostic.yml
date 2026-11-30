@@ -1,0 +1,23 @@
+name: Runner Diagnostic
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/runner-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm GitHub-hosted runner assignment
+        run: |
+          echo "Runner has started successfully."
+          echo "UTC time: $(date -u)"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner name: $RUNNER_NAME"
