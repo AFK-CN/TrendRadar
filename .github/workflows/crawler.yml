@@ -2,9 +2,10 @@ name: Get Hot News
 
 on:
   schedule:
-    # 每 2 小时采集一次；GitHub Actions cron 使用 UTC 时间。
-    # TrendRadar 内部报告时间按 Asia/Shanghai（UTC+8）显示。
-    - cron: "17 */2 * * *"
+    # 每天 09:07、16:07（Asia/Shanghai / Singapore, UTC+8）。
+    # GitHub Actions cron 使用 UTC，因此对应 01:07、08:07 UTC。
+    - cron: "7 1 * * *"
+    - cron: "7 8 * * *"
 
   workflow_dispatch:
   push:
@@ -129,7 +130,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: juewei-brand-intelligence-report
-          path: output/index.html
+          path: index.html
           if-no-files-found: error
           retention-days: 14
 
