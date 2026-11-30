@@ -19,7 +19,7 @@ permissions:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -129,6 +129,35 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Build and test Visual Config Studio
+        if: success()
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: editor/package-lock.json
+
+      - name: Build editor and run checks
+        if: success()
+        working-directory: editor
+        run: |
+          npm ci
+          npm run test
+          npm run test:components
+          npm run build
+          npm run verify
+
+      - name: Build Juewei intelligence workbench
+        if: success()
+        run: uv run python scripts/build_workbench.py
+
+      - name: Upload GitHub Pages site artifact
+        if: success() && vars.PUBLISH_PUBLIC_REPORTS == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+
       # --------------------------------------------------------------------------------
       # ☁️ CLOUDFLARE PAGES DEPLOY / 部署到 Cloudflare Pages（可选）
       # --------------------------------------------------------------------------------
@@ -164,7 +193,7 @@ jobs:
           fi
           rm -rf cloudflare_dist
           mkdir -p cloudflare_dist
-          cp index.html cloudflare_dist/index.html
+          cp -R site/. cloudflare_dist/
 
       - name: Deploy to Cloudflare Pages
         if: success() && steps.cf_check.outputs.enabled == 'true'
@@ -173,3 +202,19 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy cloudflare_dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+  deploy-workbench:
+    name: Deploy Juewei Intelligence Workbench
+    if: vars.PUBLISH_PUBLIC_REPORTS == 'true'
+    needs: crawl
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
