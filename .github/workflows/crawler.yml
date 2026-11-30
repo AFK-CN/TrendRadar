@@ -7,6 +7,11 @@ on:
     - cron: "17 */2 * * *"
 
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'config/**'
+      - '.github/workflows/crawler.yml'
 
 concurrency:
   group: crawler-${{ github.ref_name }}
@@ -124,8 +129,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: juewei-brand-intelligence-report
-          path: index.html
-          if-no-files-found: warn
+          path: output/index.html
+          if-no-files-found: error
           retention-days: 14
 
       # --------------------------------------------------------------------------------
