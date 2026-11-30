@@ -261,7 +261,7 @@ a{{color:inherit;text-decoration:none}}.shell{{max-width:1180px;margin:0 auto;pa
 <header class="top"><div class="brand"><div class="mark">绝味</div><div><div class="eyebrow">BRAND INTELLIGENCE</div><h1>绝味集团品牌情报工作台</h1></div></div>
 <nav class="top-links"><a href="reports/latest.html">最新报告</a><a href="reports/history/index.html">历史归档</a><a href="editor/index.html">配置中心</a><a href="https://github.com/AFK-CN/TrendRadar/actions">运行记录 ↗</a></nav></header>
 <section class="hero"><h2>品牌传播 · 竞品动态 · 食品行业研究</h2><p>聚合公开热榜、行业订阅与定向搜索结果，按业务主题分类呈现。用于发现信号、跟踪变化和辅助研判；重要信息请回到原始来源核实。</p><div class="meta"><span>报告更新：{escape(timestamp)}</span><span>命中分组：{group_total}</span><span>历史归档：最近 {RETENTION_DAYS} 天</span></div></section>
-<h2 class="section-title">情报分类</h2><section class="cards">{{cards_join}}</section>
+<h2 class="section-title">情报分类</h2><section class="cards">{cards_join}</section>
 <h2 class="section-title">报告与工具</h2><section class="columns">
 <div class="panel"><h3>最近报告</h3>{recent_html}</div>
 <div class="panel"><h3>常用入口</h3><div class="quick"><a href="reports/latest.html">打开最新完整报告 →</a><a href="reports/history/index.html">按日期回看历史报告 →</a><a href="editor/index.html">调整监测关键词与配置 →</a><a href="https://github.com/AFK-CN/TrendRadar/actions/workflows/crawler.yml">手动触发采集 →</a></div>
