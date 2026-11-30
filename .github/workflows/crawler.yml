@@ -8,11 +8,6 @@ on:
     - cron: "7 8 * * *"
 
   workflow_dispatch:
-  push:
-    branches: [master]
-    paths:
-      - 'config/**'
-      - '.github/workflows/crawler.yml'
 
 concurrency:
   group: crawler-${{ github.ref_name }}
