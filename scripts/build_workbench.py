@@ -239,6 +239,7 @@ def dashboard_html(metrics: dict, items: list[dict], timestamp: str, group_total
   <div class="metric-desc">{escape(metric["description"])}</div>
   <div class="metric-foot">{metric["group_count"]} 个命中分组 <span>查看分类报告 ↗</span></div>
 </a>""")
+    cards_join = "\n".join(cards)
     recent = []
     for item in items[:8]:
         relative = item["path"].removeprefix("reports/")
@@ -266,7 +267,7 @@ a{{color:inherit;text-decoration:none}}.shell{{max-width:1180px;margin:0 auto;pa
 <div class="panel"><h3>常用入口</h3><div class="quick"><a href="reports/latest.html">打开最新完整报告 →</a><a href="reports/history/index.html">按日期回看历史报告 →</a><a href="editor/index.html">调整监测关键词与配置 →</a><a href="https://github.com/AFK-CN/TrendRadar/actions/workflows/crawler.yml">手动触发采集 →</a></div>
 <div class="status"><strong>监测说明</strong><br>当前报告基于已启用的热榜平台与 RSS。定向联网搜索需配置 WEB_SEARCH_API_KEY 并启用 web_search；AI 研判需配置 AI_API_KEY 并启用 ai_analysis。未配置的能力不会显示为已启用。</div></div>
 </section><div class="footer">绝味集团品牌情报工作台 · TrendRadar · 自动采集时间以 GitHub Actions 实际启动时间为准</div>
-</main></body></html>""".replace("{cards_join}", "\n".join(cards))
+</main></body></html>"""
 
 
 def main() -> None:
