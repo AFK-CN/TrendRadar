@@ -8,6 +8,10 @@ on:
     - cron: "7 8 * * *"
 
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "config/frequency_words.txt"
 
 concurrency:
   group: crawler-${{ github.ref_name }}
